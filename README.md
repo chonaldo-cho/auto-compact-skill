@@ -5,6 +5,24 @@ Claude Code는 매 턴마다 대화 전체를 다시 읽기 때문에, 대화를
 
 A game-changing way to save Claude Code usage: a skill that cuts token usage by auto-compacting the conversation at a context percentage you choose, and lets you change it anytime from the chat.
 
+## 왜 써야 하나요? / Why
+
+1. **사용량이 오래 갑니다.** Claude Code는 답할 때마다 채팅의 앞 내용을 전부 다시 읽습니다. 기본값은 창이 거의 찰 때(약 95%)에야 요약하지만, 이 스킬로 15%처럼 일찍 요약하면 매번 다시 읽는 양이 작게 유지되어 같은 요금제로 더 오래 쓸 수 있습니다.
+2. **설정 파일을 몰라도 됩니다.** `settings.json`을 직접 고칠 필요 없이 채팅에서 "15%로 해줘"라고 말하면 끝입니다.
+3. **언제든 채팅에서 바꿀 수 있습니다.** "auto-compact 20%로 바꿔", "지금 몇 %야?", "꺼줘".
+4. **경고나 새 채팅 인계가 필요 없습니다.** 채팅이 길어지면 알아서 요약합니다.
+5. **다른 설정은 건드리지 않습니다.** 한 줄만 바꾸고, 저장 중 꺼져도 설정 파일이 깨지지 않습니다.
+
+> 단점: 요약할 때마다 앞 대화의 세부가 조금씩 빠집니다. 너무 낮게 잡으면 앞 내용을 자주 잊습니다.
+
+1. **Your usage lasts longer.** Claude Code re-reads the whole chat on every reply. By default it only compacts near the end of the window (~95%); compacting early (e.g. 15%) keeps each re-read small, so the same plan goes further.
+2. **No config editing.** Just say "set auto-compact to 15%" in the chat.
+3. **Change it anytime from the chat:** "change auto-compact to 20%", "what's the current %?", "turn it off".
+4. **No warnings or manual handoffs.** Long chats get summarized on their own.
+5. **Touches nothing else.** It changes one key and writes the file atomically.
+
+> Trade-off: each compaction drops some detail from earlier in the chat; set it too low and Claude forgets more often.
+
 ## 설치 / Install
 
 ```bash
